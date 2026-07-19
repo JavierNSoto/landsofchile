@@ -1,0 +1,386 @@
+---
+const currentPath = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="header-container">
+    <a href="/" class="brand" aria-label="Ir al inicio">
+      <img
+        src="/images/logo-landsofchile.png"
+        alt="Lands of Chile"
+        class="brand-logo"
+      />
+    </a>
+
+    <!-- Navegación de escritorio -->
+    <nav class="desktop-navigation" aria-label="Navegación principal">
+      <a
+        href="/"
+        class:list={[
+          "navigation-link",
+          { active: currentPath === "/" },
+        ]}
+      >
+        Inicio
+      </a>
+
+      <a href="/#proyectos" class="navigation-link">
+        Proyectos
+      </a>
+
+      <a
+        href="mailto:contacto@landsofchile.cl"
+        class="contact-button"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16v12H4z"></path>
+          <path d="m4 7 8 6 8-6"></path>
+        </svg>
+
+        Contacto
+      </a>
+    </nav>
+
+    <!-- Botón móvil -->
+    <button
+      class="mobile-menu-button"
+      type="button"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      aria-controls="mobile-navigation"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Navegación móvil -->
+  <nav
+    id="mobile-navigation"
+    class="mobile-navigation"
+    aria-label="Navegación móvil"
+  >
+    <div class="mobile-navigation-container">
+      <a
+        href="/"
+        class:list={[
+          "mobile-navigation-link",
+          { active: currentPath === "/" },
+        ]}
+      >
+        <span>Inicio</span>
+        <span aria-hidden="true">→</span>
+      </a>
+
+      <a href="/#proyectos" class="mobile-navigation-link">
+        <span>Proyectos</span>
+        <span aria-hidden="true">→</span>
+      </a>
+
+      <a
+        href="mailto:contacto@landsofchile.cl"
+        class="mobile-contact-button"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16v12H4z"></path>
+          <path d="m4 7 8 6 8-6"></path>
+        </svg>
+
+        Contacto
+      </a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const menuButton = document.querySelector(".mobile-menu-button");
+  const mobileNavigation = document.querySelector(".mobile-navigation");
+
+  function closeMobileMenu() {
+    if (!(menuButton instanceof HTMLButtonElement)) return;
+    if (!(mobileNavigation instanceof HTMLElement)) return;
+
+    menuButton.classList.remove("is-open");
+    mobileNavigation.classList.remove("is-open");
+
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Abrir menú");
+  }
+
+  if (
+    menuButton instanceof HTMLButtonElement &&
+    mobileNavigation instanceof HTMLElement
+  ) {
+    menuButton.addEventListener("click", () => {
+      const isOpen = menuButton.classList.toggle("is-open");
+
+      mobileNavigation.classList.toggle("is-open", isOpen);
+
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute(
+        "aria-label",
+        isOpen ? "Cerrar menú" : "Abrir menú"
+      );
+    });
+
+    mobileNavigation.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMobileMenu);
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 760) {
+        closeMobileMenu();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeMobileMenu();
+      }
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: 50;
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .header-container {
+    width: min(1180px, calc(100% - 48px));
+    min-height: 82px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  .brand-logo {
+    display: block;
+    width: 150px;
+    height: auto;
+    object-fit: contain;
+  }
+
+  /* Navegación de escritorio */
+
+  .desktop-navigation {
+    display: flex;
+    align-items: center;
+    gap: 42px;
+  }
+
+  .navigation-link {
+    position: relative;
+    padding: 30px 0 27px;
+    color: #111827;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 180ms ease;
+  }
+
+  .navigation-link:hover,
+  .navigation-link.active {
+    color: #004968;
+  }
+
+  .navigation-link.active::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 19px;
+    left: 0;
+    height: 2px;
+    border-radius: 999px;
+    background: #004968;
+  }
+
+  .contact-button {
+    min-height: 44px;
+    padding: 0 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border-radius: 7px;
+    background: #004968;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 8px 18px rgb(0 73 104 / 18%);
+    transition:
+      background 180ms ease,
+      transform 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .contact-button:hover {
+    background: #003b55;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgb(0 73 104 / 24%);
+  }
+
+  .contact-button svg,
+  .mobile-contact-button svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Botón móvil */
+
+  .mobile-menu-button {
+    display: none;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border: 1px solid #dce4e7;
+    border-radius: 9px;
+    background: #ffffff;
+    cursor: pointer;
+  }
+
+  .mobile-menu-button span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    margin: 5px 0;
+    border-radius: 999px;
+    background: #004968;
+    transition:
+      transform 220ms ease,
+      opacity 220ms ease;
+  }
+
+  .mobile-menu-button.is-open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .mobile-menu-button.is-open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .mobile-menu-button.is-open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* Menú móvil */
+
+  .mobile-navigation {
+    display: none;
+  }
+
+  @media (max-width: 760px) {
+    .header-container {
+      width: calc(100% - 32px);
+      min-height: 70px;
+    }
+
+    .brand-logo {
+      width: 130px;
+    }
+
+    .desktop-navigation {
+      display: none;
+    }
+
+    .mobile-menu-button {
+      display: block;
+    }
+
+    .mobile-navigation {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      left: 0;
+      display: block;
+      max-height: 0;
+      overflow: hidden;
+      visibility: hidden;
+      opacity: 0;
+      background: #ffffff;
+      border-top: 1px solid #edf0f1;
+      box-shadow: 0 18px 30px rgb(0 45 66 / 12%);
+      transform: translateY(-8px);
+      transition:
+        max-height 300ms ease,
+        opacity 220ms ease,
+        transform 220ms ease,
+        visibility 220ms ease;
+    }
+
+    .mobile-navigation.is-open {
+      max-height: 350px;
+      visibility: visible;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .mobile-navigation-container {
+      width: calc(100% - 32px);
+      margin: 0 auto;
+      padding: 10px 0 20px;
+    }
+
+    .mobile-navigation-link {
+      min-height: 54px;
+      padding: 0 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #edf0f1;
+      color: #263b44;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .mobile-navigation-link span:last-child {
+      color: #004968;
+      font-size: 18px;
+      transition: transform 180ms ease;
+    }
+
+    .mobile-navigation-link:hover span:last-child {
+      transform: translateX(3px);
+    }
+
+    .mobile-navigation-link.active {
+      color: #004968;
+    }
+
+    .mobile-contact-button {
+      min-height: 48px;
+      margin-top: 18px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border-radius: 8px;
+      background: #004968;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+  }
+</style>

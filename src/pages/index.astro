@@ -1,17 +1,194 @@
 ---
-
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Projects from "../components/Projects.astro";
+import Footer from "../components/Footer.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+
+    <title>Lands of Chile | Proyectos en el sur de Chile</title>
+
+    <meta
+      name="description"
+      content="Conoce proyectos inmobiliarios ubicados en paisajes únicos de la Patagonia y el sur de Chile."
+    />
+
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large"
+    />
+
+    <meta
+      name="theme-color"
+      content="#ffffff"
+    />
+
+    <!-- Dirección principal del sitio -->
+    <link
+      rel="canonical"
+      href="https://landsofchile.cl/"
+    />
+
+    <!-- Icono de la pestaña del navegador -->
+    <link
+      rel="icon"
+      type="image/png"
+      href="/logo1.png"
+    />
+
+    <link
+      rel="shortcut icon"
+      type="image/png"
+      href="/logo1.png"
+    />
+
+    <!-- Icono para dispositivos Apple -->
+    <link
+      rel="apple-touch-icon"
+      href="/logo1.png"
+    />
+
+    <!-- Sitemap -->
+    <link
+      rel="sitemap"
+      type="application/xml"
+      href="/sitemap-index.xml"
+    />
+
+    <!-- Vista previa para redes sociales -->
+    <meta
+      property="og:type"
+      content="website"
+    />
+
+    <meta
+      property="og:locale"
+      content="es_CL"
+    />
+
+    <meta
+      property="og:site_name"
+      content="Lands of Chile"
+    />
+
+    <meta
+      property="og:title"
+      content="Lands of Chile | Proyectos en el sur de Chile"
+    />
+
+    <meta
+      property="og:description"
+      content="Conoce proyectos inmobiliarios ubicados en paisajes únicos de la Patagonia y el sur de Chile."
+    />
+
+    <meta
+      property="og:url"
+      content="https://landsofchile.cl/"
+    />
+
+    <meta
+      property="og:image"
+      content="https://landsofchile.cl/images/og-landsofchile.jpg"
+    />
+
+    <meta
+      property="og:image:alt"
+      content="Paisaje del sur de Chile presentado por Lands of Chile"
+    />
+
+    <!-- Vista previa para X/Twitter -->
+    <meta
+      name="twitter:card"
+      content="summary_large_image"
+    />
+
+    <meta
+      name="twitter:title"
+      content="Lands of Chile | Proyectos en el sur de Chile"
+    />
+
+    <meta
+      name="twitter:description"
+      content="Conoce proyectos inmobiliarios ubicados en paisajes únicos de la Patagonia y el sur de Chile."
+    />
+
+    <meta
+      name="twitter:image"
+      content="https://landsofchile.cl/images/og-landsofchile.jpg"
+    />
+  </head>
+
+  <body>
+    <Header />
+
+    <main>
+      <Hero />
+      <Projects />
+    </main>
+
+    <Footer />
+  </body>
 </html>
+
+<style is:global>
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background: #ffffff;
+    color: #111827;
+    font-family:
+      Arial,
+      Helvetica,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  main {
+    display: block;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  ::selection {
+    background: #004968;
+    color: #ffffff;
+  }
+</style>

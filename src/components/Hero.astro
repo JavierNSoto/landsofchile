@@ -1,0 +1,111 @@
+<section class="hero">
+  <div class="hero-overlay"></div>
+
+  <div class="hero-container">
+    <div class="hero-content">
+      <h1>
+        Ven a conocer nuestros<br />
+        proyectos en el sur de Chile
+      </h1>
+
+      <div class="hero-line"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+
+    background-image: url("/images/projects/lago_lospalos.jpeg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        90deg,
+        rgb(0 43 63 / 88%) 0%,
+        rgb(0 43 63 / 58%) 42%,
+        rgb(0 43 63 / 10%) 100%
+      );
+  }
+
+  .hero-container {
+    position: relative;
+    z-index: 2;
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  .hero-content {
+    max-width: 760px;
+  }
+
+  .hero h1 {
+    margin: 0;
+    color: #ffffff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(42px, 5vw, 68px);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -1px;
+    text-wrap: balance;
+  }
+
+  .hero-line {
+    width: 56px;
+    height: 3px;
+    margin-top: 28px;
+    border-radius: 999px;
+    background: #d99151;
+  }
+
+  @media (max-width: 760px) {
+    .hero {
+      min-height: 460px;
+      background-position: 62% center;
+    }
+
+    .hero-container {
+      width: min(100% - 32px, 1180px);
+    }
+
+    .hero-overlay {
+      background:
+        linear-gradient(
+          90deg,
+          rgb(0 43 63 / 90%) 0%,
+          rgb(0 43 63 / 72%) 65%,
+          rgb(0 43 63 / 30%) 100%
+        );
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      line-height: 1.12;
+    }
+
+    .hero h1 br {
+      display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero {
+      min-height: 420px;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+    }
+  }
+</style>

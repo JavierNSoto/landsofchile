@@ -1,0 +1,376 @@
+---
+const projects = [
+  {
+    name: "Río Quetro",
+    image: "/images/projects/rio-quetro.jpeg",
+    action: "Visitar",
+    url: "https://www.loteorioquetro.cl/",
+  },
+  {
+    name: "Valle Lagunas",
+    image: "/images/projects/valle-lagunas.png",
+    action: "Visitar",
+    url: "https://www.vallelagunas.cl/",
+  },
+  {
+    name: "Mirador de Quetro",
+    image: "/images/projects/mirador-quetro.png",
+    action: "Visitar",
+    url: "https://www.miradordequetro.cl/",
+  },
+  {
+    name: "Lago Los Palos",
+    image: "/images/projects/lago_lospalos.jpeg",
+    action: "Visitar",
+    url: "https://www.lagolospalos.com/",
+  },
+  {
+    name: "Lago Monreal",
+    image: "/images/projects/lago-monreal.jpg",
+    action: "Descargar",
+    url: "/docs/lago_monreal.pdf",
+  },
+  {
+    name: "Mirador Valle Los Fósiles",
+    image: "/images/projects/mirador-valle-los-fosiles.png",
+    action: "Visitar",
+    url: "https://miradorvallelosfosiles.cl/",
+  },
+  {
+    name: "Lago General Carrera",
+    image: "/images/projects/lago_generalcarrera.jpeg",
+    action: "Descargar",
+    url: "/docs/lago_general_carrera_v2.pdf",
+  },
+];
+---
+
+<section class="projects" id="proyectos">
+  <div class="projects-container">
+    <div class="projects-heading">
+      <span class="projects-eyebrow">NUESTROS PROYECTOS</span>
+
+      <h2>Descubre el sur de Chile</h2>
+
+      <p>
+        Conoce nuestros proyectos ubicados en paisajes únicos de la Patagonia
+        y el sur de Chile.
+      </p>
+    </div>
+
+    <div class="projects-grid">
+      {
+        projects.map((project) => (
+          <article class="project-card">
+            <a
+              href={project.url}
+              class="project-card-link"
+              target={project.action === "Visitar" ? "_blank" : undefined}
+              rel={project.action === "Visitar"
+                ? "noopener noreferrer"
+                : undefined}
+              download={project.action === "Descargar" ? true : undefined}
+              aria-label={`${project.action} proyecto ${project.name}`}
+            >
+              <div class="project-image-wrapper">
+                <img
+                  src={project.image}
+                  alt={`Paisaje del proyecto ${project.name}`}
+                  class="project-image"
+                  loading="lazy"
+                />
+
+                <div class="project-overlay"></div>
+
+                <span class="project-badge">
+                  Proyecto
+                </span>
+              </div>
+
+              <div class="project-information">
+                <div class="project-text">
+                  <span class="project-action-text">
+                    {project.action === "Descargar"
+                      ? "Ver presentación"
+                      : "Conocer proyecto"}
+                  </span>
+
+                  <h3>{project.name}</h3>
+                </div>
+
+                <span class="project-button" aria-hidden="true">
+                  {
+                    project.action === "Descargar" ? (
+                      <svg viewBox="0 0 24 24">
+                        <path d="M12 3v12" />
+                        <path d="m7 10 5 5 5-5" />
+                        <path d="M5 21h14" />
+                      </svg>
+                    ) : (
+                      <svg viewBox="0 0 24 24">
+                        <path d="M5 12h14" />
+                        <path d="m13 6 6 6-6 6" />
+                      </svg>
+                    )
+                  }
+                </span>
+              </div>
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .projects {
+    padding: 82px 0 100px;
+    background:
+      radial-gradient(
+        circle at top left,
+        rgb(0 73 104 / 5%),
+        transparent 35%
+      ),
+      #f7f9f9;
+  }
+
+  .projects-container {
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  .projects-heading {
+    max-width: 650px;
+    margin-bottom: 42px;
+  }
+
+  .projects-eyebrow {
+    display: block;
+    margin-bottom: 12px;
+    color: #b76d37;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.4px;
+  }
+
+  .projects-heading h2 {
+    margin: 0;
+    color: #073c50;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(35px, 4vw, 50px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -1px;
+  }
+
+  .projects-heading p {
+    max-width: 570px;
+    margin: 17px 0 0;
+    color: #66757c;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .project-card {
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid rgb(7 60 80 / 9%);
+    border-radius: 18px;
+    box-shadow:
+      0 6px 18px rgb(0 45 66 / 5%),
+      0 18px 45px rgb(0 45 66 / 5%);
+    transition:
+      transform 280ms ease,
+      box-shadow 280ms ease,
+      border-color 280ms ease;
+  }
+
+  .project-card:hover {
+    transform: translateY(-8px);
+    border-color: rgb(0 73 104 / 18%);
+    box-shadow:
+      0 12px 25px rgb(0 45 66 / 9%),
+      0 26px 55px rgb(0 45 66 / 12%);
+  }
+
+  .project-card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .project-card-link:focus-visible {
+    outline: 3px solid rgb(0 73 104 / 30%);
+    outline-offset: 4px;
+    border-radius: 18px;
+  }
+
+  .project-image-wrapper {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #dce5e7;
+  }
+
+  .project-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .project-card:hover .project-image {
+    transform: scale(1.07);
+  }
+
+  .project-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        180deg,
+        rgb(0 29 43 / 4%) 40%,
+        rgb(0 29 43 / 48%) 100%
+      );
+    opacity: 0.75;
+    transition: opacity 280ms ease;
+  }
+
+  .project-card:hover .project-overlay {
+    opacity: 1;
+  }
+
+  .project-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 8px 12px;
+    border: 1px solid rgb(255 255 255 / 50%);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 88%);
+    color: #064961;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    box-shadow: 0 8px 20px rgb(0 30 45 / 12%);
+    backdrop-filter: blur(8px);
+  }
+
+  .project-information {
+    min-height: 104px;
+    padding: 20px 20px 21px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .project-text {
+    min-width: 0;
+  }
+
+  .project-action-text {
+    display: block;
+    margin-bottom: 7px;
+    color: #a8663b;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .project-information h3 {
+    margin: 0;
+    color: #092f3f;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.35px;
+  }
+
+  .project-button {
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgb(0 73 104 / 14%);
+    border-radius: 50%;
+    background: #f2f7f8;
+    color: #004968;
+    transition:
+      transform 250ms ease,
+      background 250ms ease,
+      color 250ms ease,
+      box-shadow 250ms ease;
+  }
+
+  .project-button svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+  }
+
+  .project-card:hover .project-button {
+    transform: translateX(3px);
+    background: #004968;
+    color: #ffffff;
+    box-shadow: 0 8px 18px rgb(0 73 104 / 22%);
+  }
+
+  @media (max-width: 960px) {
+    .projects-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 650px) {
+    .projects {
+      padding: 65px 0 75px;
+    }
+
+    .projects-container {
+      width: calc(100% - 32px);
+    }
+
+    .projects-heading {
+      margin-bottom: 32px;
+    }
+
+    .projects-heading h2 {
+      font-size: 37px;
+    }
+
+    .projects-heading p {
+      font-size: 15px;
+    }
+
+    .projects-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .project-information {
+      min-height: 98px;
+      padding: 18px;
+    }
+
+    .project-information h3 {
+      font-size: 20px;
+    }
+  }
+</style>
